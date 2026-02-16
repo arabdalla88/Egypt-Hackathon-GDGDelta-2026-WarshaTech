@@ -1,0 +1,2 @@
+runtime: python3.12 # أو الإصدار اللي شغال بيه
+entrypoint: gunicorn -b :$PORT app:app

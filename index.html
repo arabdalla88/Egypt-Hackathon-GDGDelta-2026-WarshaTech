@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FactoryRescue - Industrial Emergency Spare Parts Matching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin-enhanced.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('landing')">
+                <span class="logo-text"><img src="logo.png" alt="" width="250px"></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showPage('landing')" class="nav-link" data-page="landing">Home</a>
+                <a href="#" onclick="showPage('workshops')" class="nav-link" data-page="workshops">Workshops</a>
+                <div class="nav-auth" id="navAuth">
+                    <a href="#" onclick="showPage('login')" class="btn btn-outline">Login</a>
+                    <a href="#" onclick="showPage('register')" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="nav-user" id="navUser" style="display: none;">
+                    <a href="#" id="navDashboardLink" onclick="showPage('factory-dashboard')" class="nav-link">Dashboard</a>
+                    <span class="user-name" id="userName"></span>
+                    <a href="#" onclick="logout()" class="btn btn-outline btn-sm">Logout</a>
+                </div>
+
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Landing Page -->
+        <div id="page-landing" class="page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-bg"></div>
+                <div class="hero-particles" id="particles"></div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        B2B Manufacturing Platform
+                    </div>
+                    <h1 class="hero-title">
+                        Request your Spare Parts<br>
+                        <span class="gradient-text">Within 24-72 Hours</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Connect with verified local workshops capable of manufacturing 
+                        critical spare parts when production line strike.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#" onclick="showPage('register')" class="btn btn-primary btn-lg">
+                            Start Request
+                            <span class="btn-icon">→</span>
+                        </a>
+                        <a href="#how-it-works" class="btn btn-outline btn-lg">How It Works</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" data-count="500">0</span>
+                            <span class="stat-label">Workshops</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-value" data-count="24">0</span>
+                            <span class="stat-label">Hour Response</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-value" data-count="98">0</span>
+                            <span class="stat-label">% Success Rate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="card-header">
+                            <span class="pulse-dot"></span>
+                            Live Request
+                        </div>
+                        <div class="card-body">
+                            <div class="part-preview">
+                                <div class="part-name">Hydraulic Pump Housing</div>
+                                <div class="part-material">Stainless Steel 316L</div>
+                            </div>
+                            <div class="match-indicator">
+                                <div class="match-label">Matching Workshops</div>
+                                <div class="match-count">12 Found</div>
+                            </div>
+                            <div class="score-bars">
+                                <div class="score-bar">
+                                    <span>Precision Match</span>
+                                    <div class="bar"><div class="bar-fill" style="width: 95%"></div></div>
+                                </div>
+                                <div class="score-bar">
+                                    <span>Material Availability</span>
+                                    <div class="bar"><div class="bar-fill" style="width: 100%"></div></div>
+                                </div>
+                                <div class="score-bar">
+                                    <span>Delivery Speed</span>
+                                    <div class="bar"><div class="bar-fill" style="width: 88%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problem Section -->
+            <section class="problem-section" id="problem">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-tag">The Problem</span>
+                        <h2>Every Hour of Downtime<br>Costs Thousands</h2>
+                    </div>
+                    <div class="problem-grid">
+                        <div class="problem-card">
+                            <div class="problem-icon">⏱️</div>
+                            <h3>Lead Times Too Long</h3>
+                            <p>Traditional suppliers take weeks. Your production line can't wait that long.</p>
+                            <div class="problem-stat">$50K/hour</div>
+                        </div>
+                        <div class="problem-card">
+                            <div class="problem-icon">🔍</div>
+                            <h3>Can't Find Capable Shops</h3>
+                            <p>You need specific capabilities but don't know who has them nearby.</p>
+                            <div class="problem-stat">73% fail</div>
+                        </div>
+                        <div class="problem-card">
+                            <div class="problem-icon">⚠️</div>
+                            <h3>Quality Concerns</h3>
+                            <p>Unverified suppliers mean risky quality. Your reputation is on the line.</p>
+                            <div class="problem-stat">24/7 Support</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="how-section" id="how-it-works">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-tag">How It Works</span>
+                        <h2>Get Parts Fast in 4 Steps</h2>
+                    </div>
+                    <div class="steps-container">
+                        <div class="step-line"></div>
+                        <div class="steps-grid">
+                            <div class="step-card">
+                                <div class="step-number">01</div>
+                                <div class="step-icon">📝</div>
+                                <h3>Submit Request</h3>
+                                <p>Upload your part specifications, drawings, and requirements with urgency level.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">02</div>
+                                <div class="step-icon">🔄</div>
+                                <h3>AI Matching</h3>
+                                <p>Our algorithm matches you with workshops based on capabilities, location, and reliability.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">03</div>
+                                <div class="step-icon">✅</div>
+                                <h3>Review Matches</h3>
+                                <p>Compare scores, prices, and delivery times. Accept the best match with confidence.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">04</div>
+                                <div class="step-icon">🚀</div>
+                                <h3>Fast Delivery</h3>
+                                <p>Get your parts delivered within 24-72 hours. Track progress in real-time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-tag">Why Choose Us</span>
+                        <h2>Enterprise-Grade Features</h2>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3>Smart Matching</h3>
+                            <p>AI-powered algorithm considers precision, materials, reliability, and urgency for perfect matches.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>Score Visualization</h3>
+                            <p>See detailed compatibility scores with breakdown of each factor before deciding.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⭐</div>
+                            <h3>Verified Workshops</h3>
+                            <p>All workshops are vetted with reliability scores, past jobs, and delivery track records.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3>Urgent Response</h3>
+                            <p>Critical requests get priority matching. Get responses within hours, not days.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📁</div>
+                            <h3>Drawing Support</h3>
+                            <p>Upload CAD files, PDFs, or images. Workshops can view and confirm specifications.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💬</div>
+                            <h3>Direct Communication</h3>
+                            <p>Connect directly with workshops to discuss specs, pricing, and timeline.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <div class="container">
+                    <div class="cta-content">
+                        <h2>Ready to Minimize Downtime?</h2>
+                        <p>Join hundreds of factories who've rescued their production with FactoryRescue.</p>
+                        <div class="cta-buttons">
+                            <a href="#" onclick="showPage('register')" class="btn btn-primary btn-lg">Create Free Account</a>
+                            <a href="#" onclick="showPage('workshops')" class="btn btn-outline btn-lg">Browse Workshops</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Login Page -->
+        <div id="page-login" class="page auth-page" style="display: none;">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to your FactoryRescue account</p>
+                    </div>
+                    <form class="auth-form" id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" required placeholder="you@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" onclick="showPage('register')">Create one</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="page-register" class="page auth-page" style="display: none;">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h1>Get Started</h1>
+                        <p>Join the FactoryRescue network</p>
+                    </div>
+                    <form class="auth-form" id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Company Name</label>
+                            <input type="text" id="registerName" required placeholder="Your Company Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address</label>
+                            <input type="email" id="registerEmail" required placeholder="you@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" required placeholder="••••••••" minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerRole">I am a</label>
+                            <select id="registerRole" required>
+                                <option value="">Select your role</option>
+                                <option value="factory">Factory (Need parts)</option>
+                                <option value="workshop">Workshop (Provide services)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" onclick="showPage('login')">Sign in</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workshops Page -->
+        <div id="page-workshops" class="page" style="display: none;">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Verified Workshops</h1>
+                    <p>Browse our network of capable workshops</p>
+                </div>
+                <div class="workshops-filters">
+                    <input type="text" id="workshopSearch" placeholder="Search by material or machine..." class="search-input">
+                    <select id="workshopSort">
+                        <option value="reliability">Sort by Reliability</option>
+                        <option value="delivery">Sort by Delivery Time</option>
+                        <option value="jobs">Sort by Past Jobs</option>
+                    </select>
+                </div>
+                <div class="workshops-grid" id="workshopsGrid">
+                    <!-- Workshops will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Factory Dashboard -->
+        <div id="page-factory-dashboard" class="page dashboard-page" style="display: none;">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1>Factory Dashboard</h1>
+                        <p>Manage your part requests and find matching workshops</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="showNewRequestModal()">+ New Request</button>
+                </div>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalRequests">0</span>
+                            <span class="stat-label">Total Requests</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="pendingRequests">0</span>
+                            <span class="stat-label">Pending</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="matchedRequests">0</span>
+                            <span class="stat-label">Matched</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="completedRequests">0</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <div class="requests-section">
+                        <div class="section-header-row">
+                            <h2>Your Part Requests</h2>
+                            <div class="filter-tabs">
+                                <button class="tab-btn active" onclick="Dashboard.filterRequests('all', this)">All</button>
+                                <button class="tab-btn" onclick="Dashboard.filterRequests('pending', this)">Pending</button>
+                                <button class="tab-btn" onclick="Dashboard.filterRequests('matched', this)">Matched</button>
+                                <button class="tab-btn" onclick="Dashboard.filterRequests('completed', this)">Completed</button>
+                            </div>
+
+                        </div>
+                        <div class="requests-list" id="requestsList">
+                            <!-- Requests will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-cards">
+                            <div class="action-card" onclick="showNewRequestModal()">
+                                <div class="action-icon">📝</div>
+                                <span>Create New Request</span>
+                            </div>
+                            <div class="action-card" onclick="showPage('workshops')">
+                                <div class="action-icon">🔍</div>
+                                <span>Browse Workshops</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Workshop Dashboard -->
+        <div id="page-workshop-dashboard" class="page dashboard-page" style="display: none;">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1>Workshop Dashboard</h1>
+                        <p>Manage your profile and respond to part requests</p>
+                    </div>
+                </div>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="workshopReliability">0</span>
+                            <span class="stat-label">Reliability Score</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="workshopJobs">0</span>
+                            <span class="stat-label">Jobs Completed</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="workshopDelivery">0</span>
+                            <span class="stat-label">Avg. Delivery (hrs)</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="workshopEarnings">$0</span>
+                            <span class="stat-label">Total Earnings</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <div class="profile-section">
+                        <div class="section-header-row">
+                            <h2>Your Capabilities</h2>
+                            <span class="profile-status" id="profileStatus">Profile Complete</span>
+                        </div>
+                        <form class="profile-form" id="profileForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Machines Available <span class="required">*</span></label>
+                                    <input type="text" id="machinesInput" placeholder="CNC Milling, Lathe, Grinding...">
+                                    <small>List all machines you have available</small>
+                                </div>
+                                <div class="form-group">
+                                    <label>Max Precision (mm) <span class="required">*</span></label>
+                                    <input type="text" id="precisionInput" placeholder="0.01">
+                                    <small>Your best achievable precision</small>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Supported Materials <span class="required">*</span></label>
+                                <input type="text" id="materialsInput" placeholder="Steel, Aluminum, Brass, Titanium...">
+                                <small>Comma-separated list of materials you can work with</small>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Average Delivery Time (hours)</label>
+                                    <input type="number" id="deliveryTimeInput" placeholder="48">
+                                </div>
+                                <div class="form-group">
+                                    <label>Contact Phone</label>
+                                    <input type="tel" id="phoneInput" placeholder="+20 1XX XXX XXXX">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+                    <div class="incoming-section">
+                        <div class="section-header-row">
+                            <h2>Incoming Requests</h2>
+                            <div class="filter-tabs">
+                                <button class="tab-btn active" onclick="Dashboard.filterIncoming('all', this)">All</button>
+                                <button class="tab-btn" onclick="Dashboard.filterIncoming('pending', this)">Pending</button>
+                                <button class="tab-btn" onclick="Dashboard.filterIncoming('accepted', this)">Accepted</button>
+                            </div>
+
+                        </div>
+                        <div class="incoming-list" id="incomingList">
+                            <!-- Incoming requests will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="performance-section">
+                        <h2>Performance Overview</h2>
+                        <div class="performance-cards">
+                            <div class="perf-card">
+                                <div class="perf-label">Acceptance Rate</div>
+                                <div class="perf-value" id="acceptanceRate">85%</div>
+                                <div class="perf-bar"><div class="perf-fill" style="width: 85%"></div></div>
+                            </div>
+                            <div class="perf-card">
+                                <div class="perf-label">On-Time Delivery</div>
+                                <div class="perf-value" id="onTimeRate">92%</div>
+                                <div class="perf-bar"><div class="perf-fill" style="width: 92%"></div></div>
+                            </div>
+                            <div class="perf-card">
+                                <div class="perf-label">Customer Rating</div>
+                                <div class="perf-value" id="customerRating">4.8/5</div>
+                                <div class="perf-bar"><div class="perf-fill" style="width: 96%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Admin Panel -->
+        <div id="page-admin" class="page dashboard-page" style="display: none;">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1>Admin Panel</h1>
+                        <p>System administration and monitoring</p>
+                    </div>
+                    <div class="admin-badge">⚡ Administrator Access</div>
+                </div>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalUsers">0</span>
+                            <span class="stat-label">Total Users</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏭</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalFactories">0</span>
+                            <span class="stat-label">Factories</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔧</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalWorkshops">0</span>
+                            <span class="stat-label">Workshops</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalSystemRequests">0</span>
+                            <span class="stat-label">Total Requests</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="users" onclick="Admin.switchTab('users')">Users</button>
+                    <button class="tab-btn" data-tab="requests" onclick="Admin.switchTab('requests')">All Requests</button>
+                    <button class="tab-btn" data-tab="matches" onclick="Admin.switchTab('matches')">Matches</button>
+                    <button class="tab-btn" data-tab="system" onclick="Admin.switchTab('system')">System</button>
+                </div>
+                <div class="admin-content">
+                    <div class="tab-panel active" id="tab-users">
+                        <div class="table-filters">
+                            <input type="text" id="userSearch" placeholder="Search users..." class="search-input">
+                            <select id="userRoleFilter">
+                                <option value="">All Roles</option>
+                                <option value="factory">Factories</option>
+                                <option value="workshop">Workshops</option>
+                                <option value="admin">Admins</option>
+                            </select>
+                        </div>
+                        <div class="users-table" id="usersTable">
+                            <!-- Users will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="tab-requests">
+                        <div class="table-filters">
+                            <input type="text" id="requestSearch" placeholder="Search requests..." class="search-input">
+                            <select id="requestStatusFilter">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="matched">Matched</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="requests-table" id="adminRequestsTable">
+                            <!-- Requests will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="tab-matches">
+                        <div class="matches-overview" id="matchesOverview">
+                            <!-- Match statistics will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="tab-system">
+                        <div class="system-info">
+                            <div class="info-card">
+                                <h3>System Information</h3>
+                                <div class="info-row">
+                                    <span>Version:</span>
+                                    <span>FactoryRescue v1.0</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>API Status:</span>
+                                    <span class="status-online">🟢 Online</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Database:</span>
+                                    <span>SQLite (Production Ready)</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Last Backup:</span>
+                                    <span>Today, 03:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="admin-actions">
+                                <h3>Admin Actions</h3>
+                                <button class="btn btn-primary" onclick="Admin.exportData()">Export Data</button>
+                                <button class="btn btn-outline" onclick="Admin.viewLogs()">View System Logs</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Match Results Modal -->
+        <div id="matchModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Matching Workshops</h2>
+                    <button class="modal-close" onclick="closeMatchModal()">×</button>
+                </div>
+                <div class="modal-body" id="matchResults">
+                    <!-- Match results will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- New Request Modal -->
+        <div id="requestModal" class="modal" style="display: none;">
+            <div class="modal-content modal-lg">
+                <div class="modal-header">
+                    <h2>Create Part Request</h2>
+                    <button class="modal-close" onclick="closeRequestModal()">×</button>
+                </div>
+                <div class="modal-body">
+                    <form class="request-form" id="requestForm">
+                        <div class="form-group">
+                            <label for="partName">Part Name *</label>
+                            <input type="text" id="partName" required placeholder="e.g., Hydraulic Pump Housing">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="partMaterial">Material *</label>
+                                <select id="partMaterial" required>
+                                    <option value="">Select Material</option>
+                                    <option value="Steel">Steel</option>
+                                    <option value="Aluminum">Aluminum</option>
+                                    <option value="Brass">Brass</option>
+                                    <option value="Copper">Copper</option>
+                                    <option value="Titanium">Titanium</option>
+                                    <option value="Stainless Steel">Stainless Steel</option>
+                                    <option value="Plastic">Plastic</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="partTolerance">Tolerance (mm)</label>
+                                <input type="text" id="partTolerance" placeholder="e.g., 0.05">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="partQuantity">Quantity *</label>
+                                <input type="number" id="partQuantity" required min="1" value="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="partUrgency">Urgency Level *</label>
+                                <select id="partUrgency" required>
+                                    <option value="Low">Low - 72+ hours</option>
+                                    <option value="Medium" selected>Medium - 48 hours</option>
+                                    <option value="Critical">Critical - 24 hours</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="partDescription">Description</label>
+                            <textarea id="partDescription" rows="3" placeholder="Additional specifications..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-text"><img src="logo.png" alt="" width="250px"></span>
+                    <p>Industrial Emergency Spare Parts Matching Platform</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Platform</h4>
+                        <a href="#">How It Works</a>
+                        <a href="#">For Factories</a>
+                        <a href="#">For Workshops</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Contact</a>
+                        <a href="#">Careers</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 warshatech. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pages/landing.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/pages/admin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

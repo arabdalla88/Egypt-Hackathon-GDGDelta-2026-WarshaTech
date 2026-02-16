@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+uploads/
+hackathon-26-dbc5e-firebase-adminsdk-fbsvc-0b3b54b70a.json
